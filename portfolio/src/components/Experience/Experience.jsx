@@ -1,5 +1,4 @@
-import React from "react";
-import { experiences } from "../../constants"; // Import your data
+import { experiences } from "../../constants"; 
 
 const Experience = () => {
   return (
@@ -26,29 +25,29 @@ const Experience = () => {
         {experiences.map((experience, index) => (
           <div
             key={experience.id}
-            className={`flex flex-col sm:flex-row items-center mb-16 ${
+            className={`flex flex-col sm:flex-row items-center mb-16 w-full ${
               index % 2 === 0 ? "sm:justify-end" : "sm:justify-start"
             }`}
           >
             {/* Timeline Circle */}
-            <div className="absolute sm:left-1/2 left-0 transform -translate-x-1/2 bg-gray-400 border-4 border-[#8245ec] w-12 h-12 sm:w-16 sm:h-16 rounded-full flex justify-center items-center z-10">
+            {/* <div className="absolute sm:left-1/2 left-0 transform -translate-x-1/2 bg-gray-400 border-4 border-[#8245ec] w-12 h-12 sm:w-16 sm:h-16 rounded-full flex justify-center items-center z-10">
               <img
                 src={experience.img}
                 alt={experience.company}
                 className="w-full h-full object-cover rounded-full"
               />
-            </div>
+            </div> */}
 
             {/* Content Section */}
             <div
-              className={`w-full sm:max-w-md p-4 sm:p-8 rounded-2xl shadow-2xl border border-white bg-gray-900 backdrop-blur-md shadow-[0_0_20px_1px_rgba(130,69,236,0.3)] ${
+              className={`w-full sm:max-w-2xl p-4 sm:p-8 rounded-2xl shadow-2xl border border-white bg-gray-900 backdrop-blur-md shadow-[0_0_20px_1px_rgba(130,69,236,0.3)] ${
                 index % 2 === 0 ? "sm:ml-0" : "sm:mr-0"
               } sm:ml-44 sm:mr-44 ml-8 transform transition-transform duration-300 hover:scale-105`}
             >
               {/* Flex container for image and text */}
               <div className="flex items-center space-x-6">
                 {/* Company Logo/Image */}
-                <div className="w-16 h-16 bg-white rounded-md overflow-hidden">
+                <div className="w-20 h-16 bg-white rounded-md overflow-hidden">
                   <img
                     src={experience.img}
                     alt={experience.company}
@@ -70,8 +69,31 @@ const Experience = () => {
                   <p className="text-sm text-gray-500 mt-2">{experience.date}</p>
                 </div>
               </div>
+              <div className="mt-4 text-gray-400">
+                <ul className="list-disc list-inside space-y-2">
+                  {experience.desc.map((item, idx) => {
+                    // Split into title + description
+                    const [title, ...rest] = item.split(":");
+                    const description = rest.join(":").trim();
 
-              <p className="mt-4 text-gray-400">{experience.desc}</p>
+                    // Highlight percentages in description
+                    const highlightedDesc = description.replace(
+                       /\b\d+(\.\d+)?%?/g,
+                      match =>
+                        `<span class="text-yellow-400 font-bold">${match}</span>`
+                    );
+
+                    return (
+                      <li key={idx}>
+                        <span className="font-semibold text-white">{title}:</span>{" "}
+                        <span
+                          dangerouslySetInnerHTML={{ __html: highlightedDesc }}
+                        />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
               <div className="mt-4">
                 <h5 className="font-medium text-white">Skills:</h5>
                 <ul className="flex flex-wrap mt-2">
