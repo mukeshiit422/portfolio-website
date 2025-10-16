@@ -26,6 +26,9 @@ import postmanLogo from './assets/tech_logo/postman.png';
 import figmaLogo from './assets/tech_logo/figma.png';
 import vercelLogo from './assets/tech_logo/vercel.png';
 import postgreLogo from './assets/tech_logo/postgre.png';
+import aws from './assets/tech_logo/aws.png';
+import docker from './assets/tech_logo/docker.png';
+import kubernetes from './assets/tech_logo/kubernetes.png';
 
 // Experience Section Logo's
 import lowesLogo from './assets/company_logo/lowes.png';
@@ -69,6 +72,10 @@ export const SkillsInfo = [
       { name: 'MongoDB', logo: mongodbLogo },
       { name: 'Firebase', logo: firebaseLogo },
       { name: 'PostgreSQL', logo: postgreLogo },
+      { name: 'Docker', logo: docker },
+      { name: 'AWS', logo: aws },
+      { name: 'Kubernetes', logo: kubernetes },
+
     ],
   },
   {
