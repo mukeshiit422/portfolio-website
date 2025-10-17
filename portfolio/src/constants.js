@@ -26,7 +26,7 @@ import postmanLogo from './assets/tech_logo/postman.png';
 import figmaLogo from './assets/tech_logo/figma.png';
 import vercelLogo from './assets/tech_logo/vercel.png';
 import postgreLogo from './assets/tech_logo/postgre.png';
-import aws from './assets/tech_logo/aws.png';
+import aws from './assets/tech_logo/AWS.png';
 import docker from './assets/tech_logo/docker.png';
 import kubernetes from './assets/tech_logo/kubernetes.png';
 
